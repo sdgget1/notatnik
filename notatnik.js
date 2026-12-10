@@ -15,9 +15,11 @@ if (komenda === 'dodaj') {
     console.log('Podaj treść notatki.');
     process.exit(1);
   }
-  const wpis = `[${formatujDate()}] ${tekst}\n`;
-  fs.appendFileSync(PLIK, wpis, 'utf8');
-  console.log('Zapisano notatkę.');
+  const wpis = `[${formatujDate()}] ${tekst}`;
+  const poprzednie = fs.existsSync(PLIK) ? fs.readFileSync(PLIK, 'utf8').trimEnd() : '';
+  const calosc = poprzednie ? `${wpis}\n${poprzednie}\n` : `${wpis}\n`;
+  fs.writeFileSync(PLIK, calosc, 'utf8');
+  console.log('Zapisano notatkę na górze listy.');
 } else if (komenda === 'pokaz') {
   if (!fs.existsSync(PLIK)) {
     console.log('Brak zapisanych notatek.');
