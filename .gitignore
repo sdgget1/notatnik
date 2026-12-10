@@ -1,0 +1,4 @@
+notatki.txt
+notatki.json
+*.tmp
+node_modules/

@@ -1,0 +1,10 @@
+{
+  "name": "notatnik",
+  "version": "1.0.0",
+  "description": "Prosty notatnik CLI z czterema rundami próśb",
+  "main": "notatnik.js",
+  "scripts": {
+    "start": "node notatnik.js",
+    "test": "node test.js"
+  }
+}
