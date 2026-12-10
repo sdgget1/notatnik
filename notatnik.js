@@ -2,12 +2,29 @@ const fs = require('fs');
 const path = require('path');
 
 const PLIK = path.join(__dirname, 'notatki.txt');
-const tekst = process.argv.slice(2).join(' ');
+const [, , komenda, ...reszta] = process.argv;
 
-if (!tekst) {
-  console.log('Uzycie: node notatnik.js <tresc notatki>');
-  process.exit(0);
+function formatujDate(data = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${data.getFullYear()}-${pad(data.getMonth() + 1)}-${pad(data.getDate())} ${pad(data.getHours())}:${pad(data.getMinutes())}`;
 }
 
-fs.appendFileSync(PLIK, tekst + '\n');
-console.log('Zapisano notatke.');
+if (komenda === 'dodaj') {
+  const tekst = reszta.join(' ').trim();
+  if (!tekst) {
+    console.log('Podaj treść notatki.');
+    process.exit(1);
+  }
+  const wpis = `[${formatujDate()}] ${tekst}\n`;
+  fs.appendFileSync(PLIK, wpis, 'utf8');
+  console.log('Zapisano notatkę.');
+} else if (komenda === 'pokaz') {
+  if (!fs.existsSync(PLIK)) {
+    console.log('Brak zapisanych notatek.');
+    process.exit(0);
+  }
+  const zawartosc = fs.readFileSync(PLIK, 'utf8');
+  console.log(zawartosc.trimEnd());
+} else {
+  console.log('Użycie: node notatnik.js <dodaj "treść" | pokaz>');
+}
